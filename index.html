@@ -49,7 +49,7 @@
         visibility: hidden;
         pointer-events: none;
       }
-      .page-loader .loader-mark { color: #9fc7b8; }
+      .page-loader .loader-mark { color: #6fd6ab; }
       .page-loader .brand-mark-bg { fill: #161c1a; }
       [data-bs-theme="dark"] .page-loader .brand-mark-bg { fill: #202925; }
       .page-loader .brand-mark-dot { fill: #e6e5de; }
@@ -274,12 +274,10 @@
                     <button type="button" class="type-chip" data-type="revert" aria-pressed="false" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="desc_revert" title="Revierte un commit anterior del historial.">revert</button>
                   </div>
 
-                  <!-- Native select kept synced for storage, form semantics & tooling -->
+                  <!-- Native select: visible on mobile (<640px), hidden on desktop where chips are used -->
                   <select
                     id="commit_type"
-                    class="visually-hidden"
-                    tabindex="-1"
-                    aria-hidden="true"
+                    class="form-select field-input mono-input type-select"
                   >
                     <option value="" selected data-i18n="type_opt_placeholder">Seleccionar tipo</option>
                     <option value="feat" data-i18n="type_opt_feat">feat (nueva funcionalidad)</option>
