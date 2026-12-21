@@ -17,10 +17,10 @@
   --text-secondary: #37413c;
   --text-muted: #525d57;
 
-  --accent: #1e5646;
-  --accent-hover: #174437;
+  --accent: #12694c;
+  --accent-hover: #0d553d;
   --accent-ink: #ffffff;
-  --accent-soft: #e2ede8;
+  --accent-soft: #d6efe4;
 
   /* Live commit buffer (deliberate focal surface) */
   --buffer-bg: #161c1a;
@@ -28,31 +28,31 @@
   --buffer-border: #2a3430;
   --buffer-ink: #e8e7e0;
   --buffer-muted: #98a49e;
-  --buffer-action: #9fc7b8;
-  --buffer-action-hover: #b6d6ca;
+  --buffer-action: #6fd6ab;
+  --buffer-action-hover: #8ee2bf;
   --buffer-action-ink: #111816;
 
   /* Semantic tokens — print-grade, restrained */
-  --ok-text: #1b5e46;
-  --ok-bg: #e5f0eb;
-  --ok-border: #bad4c7;
-  --warn-text: #7d4f00;
-  --warn-bg: #f8f1e1;
-  --warn-border: #e2c992;
-  --err-text: #962828;
-  --err-bg: #f7e9e9;
-  --err-border: #dfbbbb;
-  --info-text: #214c6b;
-  --info-bg: #e6eff5;
-  --info-border: #b8cedd;
+  --ok-text: #11694a;
+  --ok-bg: #ddf3e8;
+  --ok-border: #a3d9c0;
+  --warn-text: #8a5200;
+  --warn-bg: #fcefd5;
+  --warn-border: #ecc477;
+  --err-text: #b22a2a;
+  --err-bg: #fce4e4;
+  --err-border: #ecb1b1;
+  --info-text: #1a5b8f;
+  --info-bg: #def0fb;
+  --info-border: #a3cbea;
 
   /* Buffer syntax tokens */
-  --tok-type: #9fc7b8;
-  --tok-scope: #9ec5df;
-  --tok-bang: #ec8b82;
+  --tok-type: #6fd6ab;
+  --tok-scope: #86c3f2;
+  --tok-bang: #f7837a;
   --tok-subject: #f0efe8;
   --tok-body: #cfd5d0;
-  --tok-footer: #dfb870;
+  --tok-footer: #f2bf5e;
 
   /* Radius tokens */
   --r-sm: 4px;
@@ -71,32 +71,32 @@
   --text-secondary: #c7cdc8;
   --text-muted: #96a29c;
 
-  --accent: #9fc7b8;
-  --accent-hover: #b4d5c9;
+  --accent: #6fd6ab;
+  --accent-hover: #8ee2bf;
   --accent-ink: #111816;
-  --accent-soft: #1f2e28;
+  --accent-soft: #163a2c;
 
   --buffer-bg: #0c110f;
   --buffer-head: #131917;
   --buffer-border: #25302b;
   --buffer-ink: #e8e7e0;
   --buffer-muted: #8f9b95;
-  --buffer-action: #9fc7b8;
-  --buffer-action-hover: #b6d6ca;
+  --buffer-action: #6fd6ab;
+  --buffer-action-hover: #8ee2bf;
   --buffer-action-ink: #111816;
 
-  --ok-text: #92ceb7;
-  --ok-bg: #172721;
-  --ok-border: #28473b;
-  --warn-text: #e3bc70;
-  --warn-bg: #262015;
-  --warn-border: #4a3d22;
-  --err-text: #ea9189;
-  --err-bg: #2a1817;
-  --err-border: #4f2926;
-  --info-text: #93bedc;
-  --info-bg: #16222b;
-  --info-border: #293e4e;
+  --ok-text: #6edcab;
+  --ok-bg: #112a1f;
+  --ok-border: #215640;
+  --warn-text: #f4c05c;
+  --warn-bg: #2b2312;
+  --warn-border: #5c4820;
+  --err-text: #f78a80;
+  --err-bg: #311715;
+  --err-border: #622a25;
+  --info-text: #7dbdf2;
+  --info-bg: #122536;
+  --info-border: #22496e;
 }
 
 *,
@@ -643,10 +643,18 @@ body {
   color: var(--accent-ink);
 }
 
+/* Mobile: native select replaces the chip row */
+.type-select {
+  display: none;
+}
+
 @media (max-width: 639.98px) {
-  .type-chip {
-    min-height: 40px;
-    padding: 0.4rem 0.7rem;
+  .type-chip-grid {
+    display: none;
+  }
+  .type-select {
+    display: block;
+    min-height: 44px;
   }
 }
 
@@ -894,13 +902,13 @@ textarea.field-input {
 }
 
 .status-pill.is-valid {
-  background: rgba(159, 199, 184, 0.16);
-  color: #a9d6c5;
+  background: rgba(111, 214, 171, 0.18);
+  color: #8ee2bf;
 }
 
 .status-pill.is-invalid {
-  background: rgba(227, 188, 112, 0.16);
-  color: #ecc984;
+  background: rgba(244, 192, 92, 0.18);
+  color: #f6cd7a;
 }
 
 .buffer-body {
