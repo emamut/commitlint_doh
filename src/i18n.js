@@ -355,8 +355,12 @@ export const translations = {
 const LANG_STORAGE_KEY = "commitlint_lang";
 
 export function getSavedLanguage() {
-  const saved = localStorage.getItem(LANG_STORAGE_KEY);
-  if (saved === "es" || saved === "en") return saved;
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === "es" || saved === "en") return saved;
+  } catch {
+    // localStorage may be unavailable in restricted contexts
+  }
   return "es";
 }
 
@@ -371,7 +375,7 @@ export function t(key, params = {}) {
   const langDict = translations[currentLanguage] || translations.es;
   let str = langDict[key] !== undefined ? langDict[key] : (translations.es[key] || key);
   for (const [paramKey, paramVal] of Object.entries(params)) {
-    str = str.replace(new RegExp(`\\{${paramKey}\\}`, "g"), paramVal);
+    str = str.replaceAll(`{${paramKey}}`, () => String(paramVal));
   }
   return str;
 }
@@ -385,7 +389,11 @@ export function onLanguageChange(callback) {
 export function applyLanguage(lang) {
   if (lang !== "es" && lang !== "en") lang = "es";
   currentLanguage = lang;
-  localStorage.setItem(LANG_STORAGE_KEY, lang);
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage write errors
+  }
   document.documentElement.setAttribute("lang", lang);
 
   document.title = t("doc_title");

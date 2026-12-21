@@ -596,6 +596,11 @@ function main() {
         });
     }
 
+    // POSIX single-quote escaping prevents command substitution ($(), ``), $VAR & ! expansion
+    function quoteShellArg(arg) {
+        return `'${String(arg).replace(/'/g, `'\\''`)}'`;
+    }
+
     // Copy as Git Command listener
     const copyGitCmd = document.getElementById("copy_git_cmd");
     if (copyGitCmd) {
@@ -603,14 +608,10 @@ function main() {
             const commitEl = document.getElementById("commit_message");
             const commitText = br2nl(commitEl ? commitEl.innerText : "");
             const lines = commitText.split('\n').filter(line => line.trim() !== '');
-            let gitCmd = '';
-
-            if (lines.length <= 1) {
-                gitCmd = `git commit -m "${(lines[0] || '').replace(/"/g, '\\"')}"`;
-            } else {
-                const flags = lines.map(line => `-m "${line.replace(/"/g, '\\"')}"`).join(' ');
-                gitCmd = `git commit ${flags}`;
-            }
+            const flags = lines.length <= 1
+                ? `-m ${quoteShellArg(lines[0] || '')}`
+                : lines.map(line => `-m ${quoteShellArg(line)}`).join(' ');
+            const gitCmd = `git commit ${flags}`;
 
             copyGitCommand(gitCmd);
         });
@@ -703,11 +704,13 @@ function main() {
 
             if (data.footers && typeof data.footers === "object") {
                 let anyChecked = false;
-                for (const [id, checked] of Object.entries(data.footers)) {
-                    const cb = document.getElementById(id);
-                    if (cb) {
-                        cb.checked = Boolean(checked);
-                        if (checked) anyChecked = true;
+                for (const id of Object.keys(footerTokens)) {
+                    if (Object.prototype.hasOwnProperty.call(data.footers, id)) {
+                        const cb = document.getElementById(id);
+                        if (cb) {
+                            cb.checked = Boolean(data.footers[id]);
+                            if (cb.checked) anyChecked = true;
+                        }
                     }
                 }
                 if (anyChecked) {
@@ -827,10 +830,10 @@ function main() {
         });
     }
 
-    // MutationObserver for compatibility
+    // MutationObserver for compatibility (read textContent so HTML entities never skew validation)
     const wip_msg_observer = new MutationObserver(function (mutations) {
         mutations.forEach(function (mutation) {
-            cl.conventional(mutation.target.innerHTML);
+            cl.conventional(mutation.target.textContent || "");
         });
     });
 
@@ -905,14 +908,6 @@ function main() {
             commit_body = addHangingIndent(wrapped);
             message_to_be_linted += "\n\n" + commit_body;
         }
-
-        const footerTokens = {
-            footer_breaking_changes: "BREAKING CHANGE:",
-            footer_fixes: "Fixes: #",
-            footer_deprecated: "Deprecated:",
-            footer_closes: "Closes: #",
-            footer_reviewed: "Reviewed-by:"
-        };
 
         if (commit_footer !== "") {
             commit_footer = wrapText(commit_footer, 72);
@@ -1125,9 +1120,8 @@ function main() {
     }
 
     function deleteValue(textAreaObj, textToFind) {
-        if (!textAreaObj) return "";
-        const pattern = new RegExp(textToFind, "g");
-        textAreaObj.value = textAreaObj.value.replace(pattern, "");
+        if (!textAreaObj || !textToFind) return "";
+        textAreaObj.value = textAreaObj.value.replaceAll(textToFind, "").replace(/^\s+/, "");
         return textAreaObj.value;
     }
 
@@ -1207,14 +1201,23 @@ function main() {
         const themeText = document.getElementById("theme_toggle_text");
 
         function getPreferredTheme() {
-            const stored = localStorage.getItem("commitlint_theme");
-            if (stored) return stored;
+            try {
+                const stored = localStorage.getItem("commitlint_theme");
+                if (stored === "dark" || stored === "light") return stored;
+            } catch {
+                // Ignore storage read errors
+            }
             return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
 
-        function applyTheme(theme) {
+        function applyTheme(rawTheme) {
+            const theme = rawTheme === "dark" ? "dark" : "light";
             document.documentElement.setAttribute("data-bs-theme", theme);
-            localStorage.setItem("commitlint_theme", theme);
+            try {
+                localStorage.setItem("commitlint_theme", theme);
+            } catch {
+                // Ignore storage write errors
+            }
 
             const themeMeta = document.querySelector('meta[name="theme-color"]');
             if (themeMeta) {
@@ -1246,7 +1249,14 @@ function main() {
 
         if (window.matchMedia) {
             window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-                if (!localStorage.getItem("commitlint_theme")) {
+                let hasStored = false;
+                try {
+                    const stored = localStorage.getItem("commitlint_theme");
+                    hasStored = stored === "dark" || stored === "light";
+                } catch {
+                    hasStored = false;
+                }
+                if (!hasStored) {
                     applyTheme(e.matches ? "dark" : "light");
                 }
             });
