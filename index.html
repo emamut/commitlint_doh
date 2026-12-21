@@ -22,30 +22,8 @@
     <link rel="alternate icon" type="image/x-icon" href="assets/icons/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/icons/favicon.png" />
 
-    <!-- Prevent FOUC: apply saved theme & language before paint -->
-    <script>
-      (function () {
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-
-        const savedTheme = localStorage.getItem('commitlint_theme');
-        const prefersDark =
-          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = savedTheme ? savedTheme : prefersDark ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-bs-theme', theme);
-
-        const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta) {
-          themeMeta.setAttribute('content', theme === 'dark' ? '#121715' : '#F4F5F2');
-        }
-
-        const savedLang = localStorage.getItem('commitlint_lang');
-        if (savedLang === 'en' || savedLang === 'es') {
-          document.documentElement.setAttribute('lang', savedLang);
-        }
-      })();
-    </script>
+    <!-- Prevent FOUC: external script enables strict script-src 'self' CSP -->
+    <script src="theme-init.js"></script>
 
     <!-- Inline critical loader styles so frame 0 renders immediately with zero FOUC -->
     <style>
@@ -147,7 +125,7 @@
                       class="dropdown-item"
                       href="https://www.conventionalcommits.org"
                       target="_blank"
-                      rel="noopener"
+                      rel="noopener noreferrer"
                     >
                       conventionalcommits.org
                     </a>
@@ -157,7 +135,7 @@
                       class="dropdown-item"
                       href="https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html"
                       target="_blank"
-                      rel="noopener"
+                      rel="noopener noreferrer"
                     >
                       A note about commit messages
                     </a>
@@ -169,27 +147,27 @@
                     </span>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="https://commitlint.js.org/" target="_blank" rel="noopener">
+                    <a class="dropdown-item" href="https://commitlint.js.org/" target="_blank" rel="noopener noreferrer">
                       commitlint.js (JS/TS)
                     </a>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="https://github.com/commitizen/cz-cli" target="_blank" rel="noopener">
+                    <a class="dropdown-item" href="https://github.com/commitizen/cz-cli" target="_blank" rel="noopener noreferrer">
                       commitizen (CLI)
                     </a>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="https://github.com/opensource-nepal/commitlint" target="_blank" rel="noopener">
+                    <a class="dropdown-item" href="https://github.com/opensource-nepal/commitlint" target="_blank" rel="noopener noreferrer">
                       commitlint (Python)
                     </a>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="https://docs.rs/git-conventional/latest/git_conventional/" target="_blank" rel="noopener">
+                    <a class="dropdown-item" href="https://docs.rs/git-conventional/latest/git_conventional/" target="_blank" rel="noopener noreferrer">
                       git-conventional (Rust)
                     </a>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="https://pkg.go.dev/github.com/conventionalcommit/commitlint" target="_blank" rel="noopener">
+                    <a class="dropdown-item" href="https://pkg.go.dev/github.com/conventionalcommit/commitlint" target="_blank" rel="noopener noreferrer">
                       commitlint (Go)
                     </a>
                   </li>
@@ -201,7 +179,7 @@
                   class="nav-link nav-text-link"
                   href="https://github.com/emamut/commitlint_doh"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   <i class="bi bi-github me-1" aria-hidden="true"></i>
                   <span>GitHub</span>
@@ -781,6 +759,7 @@
                 <a
                   id="zip_file_button"
                   href="https://commitlint.online/commitlint_d-oh-v0.0.13.zip"
+                  rel="noopener noreferrer"
                   class="btn-primary-action d-inline-flex text-decoration-none"
                 >
                   <i class="bi bi-download" aria-hidden="true"></i>
@@ -808,19 +787,19 @@
                 <h3 class="meta-heading mb-2" data-i18n="reading_title">Lecturas</h3>
                 <ul class="ruled-list list-unstyled mb-0">
                   <li>
-                    <a href="https://cbea.ms/git-commit/" target="_blank" rel="noopener">
+                    <a href="https://cbea.ms/git-commit/" target="_blank" rel="noopener noreferrer">
                       How to Write a Git Commit Message
                     </a>
                     <span class="link-author">Chris Beams</span>
                   </li>
                   <li>
-                    <a href="https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html" target="_blank" rel="noopener">
+                    <a href="https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html" target="_blank" rel="noopener noreferrer">
                       A Note About Git Commit Messages
                     </a>
                     <span class="link-author">Tim Pope</span>
                   </li>
                   <li>
-                    <a href="https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md" target="_blank" rel="noopener">
+                    <a href="https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md" target="_blank" rel="noopener noreferrer">
                       Angular Commit Message Guidelines
                     </a>
                   </li>
@@ -832,15 +811,15 @@
                 <ul class="ruled-list list-unstyled mb-0">
                   <li>
                     <span data-i18n="credit_regex_by">Expresión regular de validación por</span>
-                    <a href="https://gist.github.com/marcojahn/482410b728c31b221b70ea6d2c433f0c" target="_blank" rel="noopener">Marco Jahn</a>
+                    <a href="https://gist.github.com/marcojahn/482410b728c31b221b70ea6d2c433f0c" target="_blank" rel="noopener noreferrer">Marco Jahn</a>
                   </li>
                   <li>
                     <span data-i18n="credit_bootstrap_by">Base de utilidades con</span>
-                    <a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap 5</a>
+                    <a href="https://getbootstrap.com" target="_blank" rel="noopener noreferrer">Bootstrap 5</a>
                   </li>
                   <li>
                     <span data-i18n="credit_original_by">Repositorio original por</span>
-                    <a href="https://github.com/VividVenturesLLC/commitlint_doh" target="_blank" rel="noopener">VividVenturesLLC</a>
+                    <a href="https://github.com/VividVenturesLLC/commitlint_doh" target="_blank" rel="noopener noreferrer">VividVenturesLLC</a>
                   </li>
                 </ul>
               </div>
@@ -858,10 +837,10 @@
           <span class="footer-meta" data-i18n="footer_license">Licencia MIT</span>
         </div>
         <div class="footer-links">
-          <a href="https://github.com/emamut/commitlint_doh" target="_blank" rel="noopener" data-i18n="footer_repo">
+          <a href="https://github.com/emamut/commitlint_doh" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">
             Repositorio
           </a>
-          <a href="https://www.conventionalcommits.org" target="_blank" rel="noopener" data-i18n="footer_spec">
+          <a href="https://www.conventionalcommits.org" target="_blank" rel="noopener noreferrer" data-i18n="footer_spec">
             Especificación
           </a>
         </div>
