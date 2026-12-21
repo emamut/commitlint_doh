@@ -1547,6 +1547,25 @@ textarea.field-input {
   animation: shake 0.32s ease-in-out;
 }
 
+/* Tooltips styled to match project tokens */
+.tooltip {
+  --bs-tooltip-bg: var(--buffer-bg);
+  --bs-tooltip-color: var(--buffer-ink);
+  --bs-tooltip-opacity: 1;
+}
+
+.tooltip .tooltip-inner {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 0.4rem 0.65rem;
+  max-width: 240px;
+  background-color: var(--buffer-bg);
+  color: var(--buffer-ink);
+  border: 1px solid var(--buffer-border);
+  border-radius: var(--r-sm);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-row,
   .workbench,

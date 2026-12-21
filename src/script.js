@@ -499,15 +499,30 @@ function main() {
     }
     const cl = new conventional_lint();
 
-    // Interactive Type Chip Selector -> syncs #commit_type
+    // Interactive Type Chip Selector -> syncs #commit_type and shows contextual explanation
+    function updateTypeHint(typeValue) {
+        const hintEl = document.getElementById('type_hint');
+        if (!hintEl) return;
+        const key = typeValue ? `type_hint_${typeValue}` : 'type_hint_default';
+        hintEl.textContent = t(key);
+    }
+
     document.querySelectorAll('.type-chip[data-type]').forEach((chip) => {
+        const val = chip.getAttribute('data-type');
         chip.addEventListener('click', () => {
             hasInteracted = true;
             const select = document.getElementById('commit_type');
             if (!select) return;
-            const val = chip.getAttribute('data-type');
             select.value = select.value === val ? '' : val;
             update_commit_message();
+        });
+        chip.addEventListener('mouseenter', () => updateTypeHint(val));
+        chip.addEventListener('focus', () => updateTypeHint(val));
+        chip.addEventListener('mouseleave', () => {
+            updateTypeHint(document.getElementById('commit_type')?.value || '');
+        });
+        chip.addEventListener('blur', () => {
+            updateTypeHint(document.getElementById('commit_type')?.value || '');
         });
     });
 
